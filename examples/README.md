@@ -16,8 +16,11 @@ comp is fed forward, and each step the joint's `actuatorfrcrange` is shifted to 
 single motor limit clamps gravity-comp + PD **together** (`clip(PD + G, ±τ)`). `mj_step` enforces
 the passive finger (`DIP←PIP`, `IP←MCP`) and waist couplings. Per-frame `kp`/`kv` from the motion are
 applied when present. The position(kp,kv) → position(kp)+velocity(kv) split is built at load via
-`MjSpec` (the published MJCF is unchanged). Loads `mjcf/ALLEX.xml` (no ground plane — ALLEX is
-fixed-base).
+`MjSpec` (the published MJCF is unchanged). Loads `mjcf/scene.xml` — `ALLEX.xml` plus a floor,
+directional light, and tuned headlight, so `--gui` is lit and shaded; the floor sits below the
+fixed base and is never contacted (pass `--model .../ALLEX.xml` for the robot alone). With `--gui`
+the viewport is redrawn at `--render-hz` (default 30), decoupled from the physics rate, and
+playback is paced to wall-clock.
 
 **Requirements:** Python ≥ 3.10; `pip install mujoco numpy` (see the
 [MuJoCo install docs](https://mujoco.readthedocs.io/en/stable/python.html)). No GPU needed.
@@ -25,12 +28,12 @@ Tested with MuJoCo 3.5.0 and NumPy 2.3.1 on Python 3.12.
 
 ```bash
 python mujoco/replay.py --gui        # watch live (real-time); omit --gui to run headless
-# options: --motion motions/<name>.npz   --model ../../mjcf/ALLEX.xml
+# options: --motion motions/<name>.npz   --model ../../mjcf/ALLEX.xml   --render-hz 60
 ```
 
 Expect a few degrees of tracking lag during fast motion (PD control, not a kinematic teleport).
 
-## `isaac/replay.py` — recorded-motion playback (Isaac Sim / PhysX)
+## `isaac/replay_physx.py` — recorded-motion playback (Isaac Sim / PhysX)
 
 Loads the USD and replays the trajectory under PhysX with **gravity on**: the USD's native
 position drive does the PD (torque capped by the drive's `maxForce` — the model's own torque
@@ -48,7 +51,7 @@ also `pip install mujoco` (used for the gravity-comp model). Needs an NVIDIA GPU
 against Isaac Sim 6.x — still being validated.
 
 ```bash
-python isaac/replay.py --gui          # in an Isaac Sim Python env; omit --gui for headless
+python isaac/replay_physx.py --gui    # in an Isaac Sim Python env; omit --gui for headless
 ```
 
 The gravity-comp model is the repo's `mjcf/ALLEX.xml` (its masses match the USD). The USD

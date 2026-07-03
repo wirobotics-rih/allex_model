@@ -16,9 +16,11 @@ are taken per frame from the recording when present (the motion changes them on 
 gains for compliant phases), else the MJCF nominal gains.
 
 The position(kp,kv) → position(kp)+velocity(kv) split is built at load time via MjSpec; the
-published MJCF is unchanged. Loads mjcf/ALLEX.xml (robot only, no ground plane) — ALLEX is fixed-base.
+published MJCF is unchanged. Loads mjcf/scene.xml (includes ALLEX.xml + a directional light, floor
+plane, and tuned headlight) so --gui is lit/shaded like the recordings; pass --model .../ALLEX.xml
+for the robot only. ALLEX is fixed-base, so the floor (0.685 m below the base) is never contacted.
 
-Run:  python replay.py [--motion ../motions/demo1.npz] [--model ../../mjcf/ALLEX.xml] [--gui]
+Run:  python replay.py [--motion ../motions/demo1.npz] [--model ../../mjcf/scene.xml] [--gui]
 Requires only `pip install mujoco numpy`.
 """
 import argparse
@@ -51,11 +53,51 @@ def build_model(path):
     return spec.compile()
 
 
+class RealtimePacer:
+    """Decouple viewer redraw from the physics step and pace playback to wall-clock.
+
+    Call tick() once per physics step. It redraws the viewer only every render_every steps
+    (≈render_hz, not the physics rate) and sleeps only the *remainder* of dt after the step's
+    compute — never a flat dt on top — so playback runs at real-time when the machine keeps up.
+    If it falls >100 ms behind, the pacing anchor resets to run best-effort; a separate
+    never-reset anchor (`start`) keeps report() honest (shows >1.0x when the machine can't keep up).
+    A no-op when viewer is None (headless runs at full speed, unthrottled)."""
+
+    def __init__(self, viewer, dt, render_hz):
+        self.viewer, self.dt = viewer, dt
+        self.render_every = max(1, round(1.0 / (render_hz * dt)))
+        self.anchor = self.start = None
+        self.n = 0
+
+    def tick(self):
+        if self.viewer is None:
+            return
+        if self.n % self.render_every == 0:                # redraw at render_hz, not every step
+            self.viewer.sync()
+        self.n += 1
+        if self.anchor is None:
+            self.anchor = self.start = time.perf_counter()
+        slack = self.anchor + self.n * self.dt - time.perf_counter()   # sleep only the remainder
+        if slack > 0:
+            time.sleep(slack)
+        elif slack < -0.1:                                 # >100 ms behind -> reset PACING only
+            self.anchor = time.perf_counter() - self.n * self.dt       # (start stays, report honest)
+
+    def report(self, render_hz):
+        if self.start is None:                             # headless / no step taken
+            return ""
+        wall = time.perf_counter() - self.start
+        return f" | wall {wall:.2f}s ({wall / (self.n * self.dt):.2f}x real-time @ {render_hz:g}Hz)"
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=str(HERE.parents[1] / "mjcf" / "ALLEX.xml"))
+    ap.add_argument("--model", default=str(HERE.parents[1] / "mjcf" / "scene.xml"))
     ap.add_argument("--motion", default=str(HERE.parent / "motions" / "demo1.npz"))
     ap.add_argument("--gui", action="store_true", help="watch live (real-time) in the MuJoCo viewer")
+    ap.add_argument("--render-hz", type=float, default=30.0,
+                    help="viewer redraw rate; physics always runs at 1/dt (only affects --gui). "
+                         "30 keeps real-time on most machines; raise to 60 on fast GPUs")
     args = ap.parse_args()
 
     z = np.load(args.motion, allow_pickle=True)
@@ -93,6 +135,7 @@ def main():
         return sd.qfrc_bias
 
     viewer = mujoco.viewer.launch_passive(m, d) if args.gui else None
+    pacer = RealtimePacer(viewer, dt, args.render_hz)
     if viewer is not None:
         viewer.cam.distance = 3.0; viewer.cam.elevation = -20; viewer.cam.azimuth = 180
         viewer.cam.lookat[:] = [0.05, 0.0, 0.5]
@@ -110,8 +153,7 @@ def main():
                 g = d.qfrc_applied[dof]
                 m.jnt_actfrcrange[jid] = (-tau - g, tau - g)
         mujoco.mj_step(m, d)
-        if viewer is not None:
-            viewer.sync(); time.sleep(dt)                  # real-time pacing
+        pacer.tick()
 
     # ramp from the rest pose to the first recorded frame as PD targets — do NOT teleport qpos
     # (that would snap the equality-coupled joints and blow up the solver).
@@ -127,7 +169,9 @@ def main():
         step_to(q[i], qd[i],
                 kp_seq[i] if kp_seq is not None else None,
                 kv_seq[i] if kv_seq is not None else None)
-    print(f"[replay] played {len(q)} frames ({len(q) * dt:.2f}s) of {Path(args.motion).name}", flush=True)
+    msg = f"[replay] played {len(q)} frames ({len(q) * dt:.2f}s) of {Path(args.motion).name}"
+    msg += pacer.report(args.render_hz)                    # true wall time vs real-time (empty if headless)
+    print(msg, flush=True)
     if viewer is not None:
         viewer.close()
 
