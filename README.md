@@ -16,7 +16,8 @@ Isaac / OpenUSD ecosystem, and stays consistent for ROS 2 tooling (RViz, MoveIt)
   2-DOF neck.
 - 60 revolute joints total; 12 are passively coupled — 10 finger couplings plus
   2 waist-linkage joints (see [Joint coupling](#joint-coupling)).
-- Current version: **v0.2.0** (pre-release; see [Versioning](#versioning)).
+- Two hardware revisions, each in its own folder: **`v1/r1`** (`1.1.0`, research-prototype v1)
+  and **`v1/r2`** (`1.2.0`, research-prototype v2) — see [Versioning](#versioning).
 
 > This is a simulation model of **ALLEX**, the humanoid robot under development at
 > WIRobotics. The hardware is currently at **research-prototype v2**, with a limited
@@ -41,31 +42,50 @@ force while writing, grasping, and opening a can.
 
 ```
 allex_model/
-├─ mjcf/
-│  ├─ ALLEX.xml      # robot model (MuJoCo)
-│  └─ scene.xml      # ALLEX.xml + ground plane, lighting (load this one)
-├─ urdf/
-│  └─ ALLEX.urdf     # robot model (ROS 2 / RViz / MoveIt — kinematics, not dynamics)
-├─ usd/
-│  └─ ALLEX.usd      # robot model (Isaac Sim / OpenUSD) — EXPERIMENTAL
-├─ meshes/           # tessellated visual + collision geometry (STL)
-├─ examples/         # runnable examples (MuJoCo motion replay) + recorded motions
+├─ v1/                     # product line: ALLEX
+│  ├─ r1/                  # hardware revision 1 (research-prototype v1)
+│  │  ├─ mjcf/
+│  │  │  ├─ ALLEX.xml      # robot model (MuJoCo)
+│  │  │  └─ scene.xml      # ALLEX.xml + ground plane, lighting (load this one)
+│  │  ├─ urdf/
+│  │  │  └─ ALLEX.urdf     # robot model (ROS 2 / RViz / MoveIt — kinematics, not dynamics)
+│  │  ├─ usd/
+│  │  │  └─ ALLEX.usd      # robot model (Isaac Sim / OpenUSD) — EXPERIMENTAL
+│  │  ├─ meshes/           # tessellated visual + collision geometry (STL)
+│  │  └─ examples/         # runnable examples (motion replay) + recorded motions
+│  └─ r2/                  # hardware revision 2 (research-prototype v2) — same layout as r1
 ├─ LICENSE
 └─ MESHES-LICENSE
 ```
+
+## Getting the files
+
+The USD models (`v1/*/usd/*.usd`) are stored with **[Git LFS](https://git-lfs.com)**; all other
+files (MJCF, URDF, meshes, examples) are regular Git files. Install Git LFS once before cloning:
+
+```bash
+git lfs install                     # once per machine (after installing git-lfs, e.g. apt install git-lfs)
+git clone https://github.com/wirobotics-rih/allex_model.git
+```
+
+If you cloned without Git LFS, each `ALLEX.usd` is a small text pointer file instead of the
+model and will fail to open — run `git lfs pull` inside the repository to fetch the real files.
+MJCF/URDF users don't need Git LFS (`GIT_LFS_SKIP_SMUDGE=1 git clone …` skips the USD download).
+GitHub's **Download ZIP** may also contain only the pointer files — use `git clone` for USD.
 
 ## Quick start
 
 **MuJoCo**
 ```python
 import mujoco
-model = mujoco.MjModel.from_xml_path("mjcf/scene.xml")
+model = mujoco.MjModel.from_xml_path("v1/r2/mjcf/scene.xml")
 data  = mujoco.MjData(model)
-# or: python -m mujoco.viewer --mjcf=mjcf/scene.xml
+# or: python -m mujoco.viewer --mjcf=v1/r2/mjcf/scene.xml
 ```
 
 For a runnable demo — recorded-motion playback under PD position control with
-gravity-compensation feed-forward — see [`examples/`](./examples/).
+gravity-compensation feed-forward — see [`v1/r2/examples/`](./v1/r2/examples/) (each revision
+ships its own `examples/`).
 
 **ROS 2 / RViz / MoveIt**
 
@@ -83,7 +103,7 @@ dynamics, use MJCF or USD.
 **Isaac Sim / OpenUSD** *(experimental)*
 ```python
 from pxr import Usd
-stage = Usd.Stage.Open("usd/ALLEX.usd")
+stage = Usd.Stage.Open("v1/r2/usd/ALLEX.usd")
 ```
 > The USD export is experimental and still being validated — see
 > [Per-format notes](#per-format-notes). Prefer MJCF or URDF for now.
@@ -138,11 +158,18 @@ your application is sensitive to fingertip kinematics, validate against the MJCF
 
 ## Versioning
 
-Releases are tagged `vMAJOR.MINOR.PATCH`. The model is **pre-release** while ALLEX is in
-development: `0.MINOR` tracks the hardware prototype generation (`0.1` = research-prototype
-v1, `0.2` = research-prototype v2), each maintained on its own branch (`proto_v1`,
-`proto_v2`); `main` follows the latest generation. `1.0.0` will mark the research-edition
-release.
+Models are versioned `MAJOR.MINOR.PATCH`, and each hardware revision lives in its own folder
+`v<MAJOR>/r<MINOR>`; the version is also embedded in every model file (a banner comment in
+MJCF/URDF, `customLayerData` in USD).
+
+- **MAJOR** — product line (`1` = ALLEX); the `v<MAJOR>/` folder.
+- **MINOR** — hardware revision within the line; `1.N` = `v1/rN` (`1.1` = research-prototype
+  v1, `1.2` = research-prototype v2).
+- **PATCH** — a model-file update for the same hardware (e.g. re-measured inertia, friction or
+  gain corrections).
+
+Earlier releases (`0.1.x`, `0.2.x`) were published on the `proto_v1` / `proto_v2` branches
+with the model files at the repository root.
 
 ## Contributing
 
@@ -154,8 +181,8 @@ open an issue in this repository or contact the WIRobotics simulation team.
 
 ## License
 
-The robot description and configuration files (`mjcf/`, `urdf/`, `usd/`) are released under
+The robot description and configuration files (`v1/*/mjcf/`, `v1/*/urdf/`, `v1/*/usd/`) are released under
 the **BSD 3-Clause License** — see [LICENSE](./LICENSE). The 3D mesh geometry
-(`meshes/*.stl`, both visual and collision) is **not** BSD-licensed; it is provided as
+(`v1/*/meshes/*.stl`, both visual and collision) is **not** BSD-licensed; it is provided as
 reference geometry for evaluation only, under separate terms — see
 [MESHES-LICENSE](./MESHES-LICENSE).

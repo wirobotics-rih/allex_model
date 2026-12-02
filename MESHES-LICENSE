@@ -1,6 +1,6 @@
 Mesh Geometry License — ALLEX Simulation Model
 
-The 3D mesh geometry under meshes/ (all *.stl files, both visual and collision)
+The 3D mesh geometry under v1/*/meshes/ (all *.stl files, both visual and collision)
 is © 2026 WIRobotics Inc. and is NOT covered by the repository's BSD 3-Clause
 License (see LICENSE).
 

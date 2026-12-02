@@ -1,0 +1,2397 @@
+<?xml version="1.0"?>
+<!-- ALLEX model_version 1.1.0 (v1-r1) — generated from internal SSoT; do not edit by hand. -->
+<robot name="ALLEX" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Global Material Definitions -->
+  <material name="white">
+    <color rgba="0.98 0.98 0.98 1" />
+  </material>
+  <material name="black">
+    <color rgba="0.12 0.12 0.12 1" />
+  </material>
+  <material name="gray">
+    <color rgba="0.4 0.4 0.4 1" />
+  </material>
+  <!-- Joint Definitions -->
+  <joint name="Waist_Yaw_Joint" type="revolute">
+    <parent link="Base_Link" />
+    <child link="Waist_Yaw_Link" />
+    <origin xyz="0 0 0.064" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.95" friction="4.5" />
+    <limit lower="-2.8797933" upper="2.8797933" effort="126" velocity="8" />
+  </joint>
+  <joint name="Waist_Pitch_Dummy_Joint" type="revolute">
+    <parent link="Waist_Yaw_Link" />
+    <child link="Waist_Pitch_Back_Link" />
+    <origin xyz="-0.04 0 0.15" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-0.5235988" upper="1.0471976" effort="0" velocity="0" />
+    <mimic joint="Waist_Lower_Pitch_Joint" multiplier="1" offset="0" />
+  </joint>
+  <joint name="Waist_Lower_Pitch_Joint" type="revolute">
+    <parent link="Waist_Yaw_Link" />
+    <child link="Waist_Lower_Pitch_Link" />
+    <origin xyz="0.06 0 0.12" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0.01" friction="2.5" />
+    <limit lower="-0.5235988" upper="1.0471976" effort="126" velocity="8" />
+  </joint>
+  <joint name="Waist_Upper_Pitch_Joint" type="revolute">
+    <parent link="Waist_Lower_Pitch_Link" />
+    <child link="Waist_Upper_Pitch_Link" />
+    <origin xyz="0 0 0.32" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="-1.0471976" upper="0.5235988" effort="0" velocity="0" />
+    <mimic joint="Waist_Lower_Pitch_Joint" multiplier="-1" offset="0" />
+  </joint>
+  <joint name="Neck_Pitch_Joint" type="revolute">
+    <parent link="Chest_Origin_Link" />
+    <child link="Neck_Pitch_Link" />
+    <origin xyz="-0.0335 0 0.1380804" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="0.35" />
+    <limit lower="-0.6981317" upper="0.8726646" effort="12" velocity="20" />
+  </joint>
+  <joint name="Neck_Yaw_Joint" type="revolute">
+    <parent link="Neck_Pitch_Link" />
+    <child link="Neck_Yaw_Link" />
+    <origin xyz="-5e-07 0 0.093" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="0.15" />
+    <limit lower="-1.570796" upper="1.570796" effort="6" velocity="20" />
+  </joint>
+  <joint name="L_Shoulder_Pitch_Joint" type="revolute">
+    <parent link="Chest_Origin_Link" />
+    <child link="L_Shoulder_Pitch_Link" />
+    <origin xyz="0 0.0710988 0.0190509" rpy="0.261799393 5.72098355e-08 2.62996701e-06" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-3.316126" upper="1.745329" effort="120" velocity="10" />
+  </joint>
+  <joint name="L_Shoulder_Roll_Joint" type="revolute">
+    <parent link="L_Shoulder_Pitch_Link" />
+    <child link="L_Shoulder_RollYaw_Link" />
+    <origin xyz="-0.1365 0.1195 0" rpy="-0.261799393 -5.72098353e-08 2.62996701e-06" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="2.5" />
+    <limit lower="-0.087266" upper="3.752458" effort="120" velocity="10" />
+  </joint>
+  <joint name="L_Shoulder_Yaw_Joint" type="revolute">
+    <parent link="L_Shoulder_RollYaw_Link" />
+    <child link="L_Upper_Arm_Link" />
+    <origin xyz="0.1365 0 0.0315" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-3.316126" upper="1.745329" effort="120" velocity="10" />
+  </joint>
+  <joint name="L_Elbow_Joint" type="revolute">
+    <parent link="L_Upper_Arm_Link" />
+    <child link="L_Elbow_Link" />
+    <origin xyz="0.03 0 -0.3255" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="1.5" />
+    <limit lower="-2.792527" upper="0.087266" effort="100" velocity="20" />
+  </joint>
+  <joint name="L_Wrist_Yaw_Joint" type="revolute">
+    <parent link="L_Elbow_Link" />
+    <child link="L_Forearm_Link" />
+    <origin xyz="-0.045 0 -0.047" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-4.799655" upper="0.610865" effort="60" velocity="30" />
+  </joint>
+  <joint name="L_Wrist_Roll_Joint" type="revolute">
+    <parent link="L_Forearm_Link" />
+    <child link="L_Wrist_Roll_Link" />
+    <origin xyz="-0.0085 0 -0.2675" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.3" />
+    <limit lower="-0.872665" upper="0.872665" effort="45" velocity="30" />
+  </joint>
+  <joint name="L_Wrist_Pitch_Joint" type="revolute">
+    <parent link="L_Wrist_Roll_Link" />
+    <child link="L_Wrist_Pitch_Link" />
+    <origin xyz="0.0135 0 -0.025" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="0.3" />
+    <limit lower="-1.22173" upper="1.22173" effort="45" velocity="30" />
+  </joint>
+  <joint name="L_Thumb_Yaw_Joint" type="revolute">
+    <parent link="L_Palm_Link" />
+    <child link="L_Thumb_Yaw_Link" />
+    <origin xyz="0.009868897 0.020275375 0.035978099" rpy="0.131544585 0.109526303 -0.0645177266" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0" friction="0.04" />
+    <limit lower="0" upper="2.617994" effort="2.9" velocity="5" />
+  </joint>
+  <joint name="L_Thumb_CMC_Joint" type="revolute">
+    <parent link="L_Thumb_Yaw_Link" />
+    <child link="L_Thumb_Proximal_Link" />
+    <origin xyz="0 0.014 -0.0323434" rpy="-0.268481128 3.67310003e-06 4.04207473e-10" />
+    <axis xyz="-1 0 0" />
+    <dynamics damping="0" friction="0.06" />
+    <limit lower="0" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Thumb_MCP_Joint" type="revolute">
+    <parent link="L_Thumb_Proximal_Link" />
+    <child link="L_Thumb_Middle_Link" />
+    <origin xyz="5.7e-08 0.050137096 0.013793899" rpy="-0.000299578001 0 0" />
+    <axis xyz="-1 0 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Thumb_IP_Joint" type="revolute">
+    <parent link="L_Thumb_Middle_Link" />
+    <child link="L_Thumb_Distal_Link" />
+    <origin xyz="0 0.022 0" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.14964202" effort="0" velocity="0" />
+    <mimic joint="L_Thumb_MCP_Joint" multiplier="0.731884995" offset="0" />
+  </joint>
+  <joint name="L_Index_ABAD_Joint" type="revolute">
+    <parent link="L_Palm_Link" />
+    <child link="L_Index_Roll_Link" />
+    <origin xyz="-0.018281611 0.032242197 -0.038421925" rpy="0.138751357 -0.340249581 -0.125562493" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="L_Index_MCP_Joint" type="revolute">
+    <parent link="L_Index_Roll_Link" />
+    <child link="L_Index_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Index_PIP_Joint" type="revolute">
+    <parent link="L_Index_Proximal_Link" />
+    <child link="L_Index_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="L_Index_DIP_Joint" type="revolute">
+    <parent link="L_Index_Middle_Link" />
+    <child link="L_Index_Distal_Link" />
+    <origin xyz="0 -1.01e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="L_Index_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="L_Middle_ABAD_Joint" type="revolute">
+    <parent link="L_Palm_Link" />
+    <child link="L_Middle_Roll_Link" />
+    <origin xyz="-0.019308564 0.011039927 -0.040201192" rpy="0.0464164087 -0.348689551 -0.0420616892" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="L_Middle_MCP_Joint" type="revolute">
+    <parent link="L_Middle_Roll_Link" />
+    <child link="L_Middle_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Middle_PIP_Joint" type="revolute">
+    <parent link="L_Middle_Proximal_Link" />
+    <child link="L_Middle_Middle_Link" />
+    <origin xyz="0 -6e-09 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="L_Middle_DIP_Joint" type="revolute">
+    <parent link="L_Middle_Middle_Link" />
+    <child link="L_Middle_Distal_Link" />
+    <origin xyz="0 -9e-09 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="L_Middle_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="L_Ring_ABAD_Joint" type="revolute">
+    <parent link="L_Palm_Link" />
+    <child link="L_Ring_Roll_Link" />
+    <origin xyz="-0.019310877 -0.010257767 -0.040247241" rpy="-0.0464040274 -0.347558352 0.042021296" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="L_Ring_MCP_Joint" type="revolute">
+    <parent link="L_Ring_Roll_Link" />
+    <child link="L_Ring_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Ring_PIP_Joint" type="revolute">
+    <parent link="L_Ring_Proximal_Link" />
+    <child link="L_Ring_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="L_Ring_DIP_Joint" type="revolute">
+    <parent link="L_Ring_Middle_Link" />
+    <child link="L_Ring_Distal_Link" />
+    <origin xyz="0 1.01e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="L_Ring_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="L_Little_ABAD_Joint" type="revolute">
+    <parent link="L_Palm_Link" />
+    <child link="L_Little_Roll_Link" />
+    <origin xyz="-0.018200563 -0.031557836 -0.03835231" rpy="-0.138648052 -0.339116104 0.125453798" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="L_Little_MCP_Joint" type="revolute">
+    <parent link="L_Little_Roll_Link" />
+    <child link="L_Little_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="L_Little_PIP_Joint" type="revolute">
+    <parent link="L_Little_Proximal_Link" />
+    <child link="L_Little_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="L_Little_DIP_Joint" type="revolute">
+    <parent link="L_Little_Middle_Link" />
+    <child link="L_Little_Distal_Link" />
+    <origin xyz="0 -1.06e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="L_Little_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="R_Shoulder_Pitch_Joint" type="revolute">
+    <parent link="Chest_Origin_Link" />
+    <child link="R_Shoulder_Pitch_Link" />
+    <origin xyz="0 -0.0710988 0.0190509" rpy="-0.261799393 -5.72098353e-08 2.62996701e-06" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-3.316126" upper="1.745329" effort="120" velocity="10" />
+  </joint>
+  <joint name="R_Shoulder_Roll_Joint" type="revolute">
+    <parent link="R_Shoulder_Pitch_Link" />
+    <child link="R_Shoulder_RollYaw_Link" />
+    <origin xyz="-0.1365 -0.1195 0" rpy="0.261799393 5.72098355e-08 2.62996701e-06" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="2.5" />
+    <limit lower="-3.752458" upper="0.087266" effort="120" velocity="10" />
+  </joint>
+  <joint name="R_Shoulder_Yaw_Joint" type="revolute">
+    <parent link="R_Shoulder_RollYaw_Link" />
+    <child link="R_Upper_Arm_Link" />
+    <origin xyz="0.1365 0 0.0315" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-1.745329" upper="3.316126" effort="120" velocity="10" />
+  </joint>
+  <joint name="R_Elbow_Joint" type="revolute">
+    <parent link="R_Upper_Arm_Link" />
+    <child link="R_Elbow_Link" />
+    <origin xyz="0.03 0 -0.3255" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="1.5" />
+    <limit lower="-2.7925268" upper="0.0872665" effort="100" velocity="20" />
+  </joint>
+  <joint name="R_Wrist_Yaw_Joint" type="revolute">
+    <parent link="R_Elbow_Link" />
+    <child link="R_Forearm_Link" />
+    <origin xyz="-0.045 0 -0.047" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0" friction="1" />
+    <limit lower="-0.610865" upper="4.799655" effort="60" velocity="30" />
+  </joint>
+  <joint name="R_Wrist_Roll_Joint" type="revolute">
+    <parent link="R_Forearm_Link" />
+    <child link="R_Wrist_Roll_Link" />
+    <origin xyz="-0.0085 0 -0.2675" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.3" />
+    <limit lower="-0.872665" upper="0.872665" effort="45" velocity="30" />
+  </joint>
+  <joint name="R_Wrist_Pitch_Joint" type="revolute">
+    <parent link="R_Wrist_Roll_Link" />
+    <child link="R_Wrist_Pitch_Link" />
+    <origin xyz="0.0135 0 -0.025" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <dynamics damping="0" friction="0.3" />
+    <limit lower="-1.22173" upper="1.22173" effort="45" velocity="30" />
+  </joint>
+  <joint name="R_Thumb_Yaw_Joint" type="revolute">
+    <parent link="R_Palm_Link" />
+    <child link="R_Thumb_Yaw_Link" />
+    <origin xyz="0.009870345 -0.020283012 0.035983083" rpy="-0.131566938 0.109524454 0.0644903903" />
+    <axis xyz="0 0 -1" />
+    <dynamics damping="0" friction="0.04" />
+    <limit lower="-2.617994" upper="0" effort="2.9" velocity="5" />
+  </joint>
+  <joint name="R_Thumb_CMC_Joint" type="revolute">
+    <parent link="R_Thumb_Yaw_Link" />
+    <child link="R_Thumb_Proximal_Link" />
+    <origin xyz="2e-09 -0.014 -0.0323434" rpy="0.268481128 -3.67310003e-06 4.04207473e-10" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.06" />
+    <limit lower="0" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Thumb_MCP_Joint" type="revolute">
+    <parent link="R_Thumb_Proximal_Link" />
+    <child link="R_Thumb_Middle_Link" />
+    <origin xyz="-1.1e-08 -0.050137096 0.013793899" rpy="0.000299578001 0 0" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Thumb_IP_Joint" type="revolute">
+    <parent link="R_Thumb_Middle_Link" />
+    <child link="R_Thumb_Distal_Link" />
+    <origin xyz="0 -0.022 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.14964202" effort="0" velocity="0" />
+    <mimic joint="R_Thumb_MCP_Joint" multiplier="0.731884995" offset="0" />
+  </joint>
+  <joint name="R_Index_ABAD_Joint" type="revolute">
+    <parent link="R_Palm_Link" />
+    <child link="R_Index_Roll_Link" />
+    <origin xyz="-0.018281286 -0.032251286 -0.038419994" rpy="-0.138774985 -0.340250053 0.125545624" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="R_Index_MCP_Joint" type="revolute">
+    <parent link="R_Index_Roll_Link" />
+    <child link="R_Index_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Index_PIP_Joint" type="revolute">
+    <parent link="R_Index_Proximal_Link" />
+    <child link="R_Index_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="R_Index_DIP_Joint" type="revolute">
+    <parent link="R_Index_Middle_Link" />
+    <child link="R_Index_Distal_Link" />
+    <origin xyz="0 1.01e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="R_Index_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="R_Middle_ABAD_Joint" type="revolute">
+    <parent link="R_Palm_Link" />
+    <child link="R_Middle_Roll_Link" />
+    <origin xyz="-0.01930866 -0.011049006 -0.040200083" rpy="-0.0464399842 -0.348691881 0.042044992" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="R_Middle_MCP_Joint" type="revolute">
+    <parent link="R_Middle_Roll_Link" />
+    <child link="R_Middle_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Middle_PIP_Joint" type="revolute">
+    <parent link="R_Middle_Proximal_Link" />
+    <child link="R_Middle_Middle_Link" />
+    <origin xyz="0 7e-09 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="R_Middle_DIP_Joint" type="revolute">
+    <parent link="R_Middle_Middle_Link" />
+    <child link="R_Middle_Distal_Link" />
+    <origin xyz="0 1e-08 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="R_Middle_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="R_Ring_ABAD_Joint" type="revolute">
+    <parent link="R_Palm_Link" />
+    <child link="R_Ring_Roll_Link" />
+    <origin xyz="-0.019311508 0.010248878 -0.040246985" rpy="0.0463807527 -0.347562535 -0.0420381213" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="R_Ring_MCP_Joint" type="revolute">
+    <parent link="R_Ring_Roll_Link" />
+    <child link="R_Ring_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Ring_PIP_Joint" type="revolute">
+    <parent link="R_Ring_Proximal_Link" />
+    <child link="R_Ring_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="R_Ring_DIP_Joint" type="revolute">
+    <parent link="R_Ring_Middle_Link" />
+    <child link="R_Ring_Distal_Link" />
+    <origin xyz="0 -1.01e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="R_Ring_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="R_Little_ABAD_Joint" type="revolute">
+    <parent link="R_Palm_Link" />
+    <child link="R_Little_Roll_Link" />
+    <origin xyz="-0.018201417 0.031549288 -0.038352764" rpy="0.138625299 -0.339122096 -0.125470983" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0" friction="0.015" />
+    <limit lower="-0.523599" upper="0.523599" effort="2.1" velocity="8" />
+  </joint>
+  <joint name="R_Little_MCP_Joint" type="revolute">
+    <parent link="R_Little_Roll_Link" />
+    <child link="R_Little_Proximal_Link" />
+    <origin xyz="-0.003817 0 -0.0061246" rpy="0 0.349065878 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.045" />
+    <limit lower="-0.174532" upper="1.570796" effort="4.8" velocity="8" />
+  </joint>
+  <joint name="R_Little_PIP_Joint" type="revolute">
+    <parent link="R_Little_Proximal_Link" />
+    <child link="R_Little_Middle_Link" />
+    <origin xyz="0 0 -0.052" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0.02" />
+    <limit lower="0" upper="1.9198622" effort="3" velocity="10" />
+  </joint>
+  <joint name="R_Little_DIP_Joint" type="revolute">
+    <parent link="R_Little_Middle_Link" />
+    <child link="R_Little_Distal_Link" />
+    <origin xyz="0 1.06e-07 -0.019" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <dynamics damping="0" friction="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <mimic joint="R_Little_PIP_Joint" multiplier="0.656296489" offset="0" />
+  </joint>
+  <joint name="Chest_Origin_Link_fixed_joint" type="fixed">
+    <parent link="Waist_Upper_Pitch_Link" />
+    <child link="Chest_Origin_Link" />
+    <origin xyz="0.0415 0 0.1169196" rpy="0 0 0" />
+  </joint>
+  <joint name="realsense_link_fixed_joint" type="fixed">
+    <parent link="Neck_Yaw_Link" />
+    <child link="realsense_link" />
+    <origin xyz="0.0753 0 0.1029" rpy="0 0 0" />
+  </joint>
+  <joint name="orbbec_link_fixed_joint" type="fixed">
+    <parent link="Neck_Yaw_Link" />
+    <child link="orbbec_link" />
+    <origin xyz="0.0893 0.002 0.0733" rpy="0 0 0" />
+  </joint>
+  <joint name="zed_camera_link_fixed_joint" type="fixed">
+    <parent link="Neck_Yaw_Link" />
+    <child link="zed_camera_link" />
+    <origin xyz="0.067225 0 0.0145" rpy="0 0 0" />
+  </joint>
+  <joint name="L_Palm_Link_fixed_joint" type="fixed">
+    <parent link="L_Wrist_Pitch_Link" />
+    <child link="L_Palm_Link" />
+    <origin xyz="0.0045 0 -0.095" rpy="0 0 0" />
+  </joint>
+  <joint name="L_Thumb_Fingertip_fixed_joint" type="fixed">
+    <parent link="L_Thumb_Distal_Link" />
+    <child link="L_Thumb_Fingertip" />
+    <origin xyz="-5.7e-08 0.00834238 -0.00823029" rpy="-0.235619454 0 0" />
+  </joint>
+  <joint name="L_Index_Fingertip_fixed_joint" type="fixed">
+    <parent link="L_Index_Distal_Link" />
+    <child link="L_Index_Fingertip" />
+    <origin xyz="0.0082309 9.57e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="L_Middle_Fingertip_fixed_joint" type="fixed">
+    <parent link="L_Middle_Distal_Link" />
+    <child link="L_Middle_Fingertip" />
+    <origin xyz="0.0082309 6e-09 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="L_Ring_Fingertip_fixed_joint" type="fixed">
+    <parent link="L_Ring_Distal_Link" />
+    <child link="L_Ring_Fingertip" />
+    <origin xyz="0.0082309 -9.38e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="L_Little_Fingertip_fixed_joint" type="fixed">
+    <parent link="L_Little_Distal_Link" />
+    <child link="L_Little_Fingertip" />
+    <origin xyz="0.0082309 8.03e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="R_Palm_Link_fixed_joint" type="fixed">
+    <parent link="R_Wrist_Pitch_Link" />
+    <child link="R_Palm_Link" />
+    <origin xyz="0.0045 0 -0.095" rpy="0 0 0" />
+  </joint>
+  <joint name="R_Thumb_Fingertip_fixed_joint" type="fixed">
+    <parent link="R_Thumb_Distal_Link" />
+    <child link="R_Thumb_Fingertip" />
+    <origin xyz="9e-09 -0.00834238 -0.00823029" rpy="0.235619454 0 0" />
+  </joint>
+  <joint name="R_Index_Fingertip_fixed_joint" type="fixed">
+    <parent link="R_Index_Distal_Link" />
+    <child link="R_Index_Fingertip" />
+    <origin xyz="0.0082309 -9.54e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="R_Middle_Fingertip_fixed_joint" type="fixed">
+    <parent link="R_Middle_Distal_Link" />
+    <child link="R_Middle_Fingertip" />
+    <origin xyz="0.0082309 8e-09 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="R_Ring_Fingertip_fixed_joint" type="fixed">
+    <parent link="R_Ring_Distal_Link" />
+    <child link="R_Ring_Fingertip" />
+    <origin xyz="0.0082309 9.63e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="R_Little_Fingertip_fixed_joint" type="fixed">
+    <parent link="R_Little_Distal_Link" />
+    <child link="R_Little_Fingertip" />
+    <origin xyz="0.0082309 -8.22e-07 -0.0083419" rpy="0 -0.235686302 0" />
+  </joint>
+  <joint name="realsense_color_optical_frame_joint" type="fixed">
+    <parent link="realsense_link" />
+    <child link="realsense_color_optical_frame" />
+    <origin xyz="0.011 0.033 0.013" rpy="-0 1.57079633 0" />
+  </joint>
+  <joint name="realsense_depth_optical_frame_joint" type="fixed">
+    <parent link="realsense_link" />
+    <child link="realsense_depth_optical_frame" />
+    <origin xyz="0.011 0.018 0.013" rpy="-0 1.57079633 0" />
+  </joint>
+  <joint name="orbbec_color_optical_frame_joint" type="fixed">
+    <parent link="orbbec_link" />
+    <child link="orbbec_color_optical_frame" />
+    <origin xyz="-0.002 -0.033 -0.001" rpy="-0 1.57079633 0" />
+  </joint>
+  <joint name="orbbec_depth_optical_frame_joint" type="fixed">
+    <parent link="orbbec_link" />
+    <child link="orbbec_depth_optical_frame" />
+    <origin xyz="0 0 0" rpy="-0 1.57079633 0" />
+  </joint>
+  <joint name="zed_left_camera_optical_frame_joint" type="fixed">
+    <parent link="zed_camera_link" />
+    <child link="zed_left_camera_optical_frame" />
+    <origin xyz="0 0.032 0.013" rpy="-0 1.57079633 0" />
+  </joint>
+  <!-- Link Definitions -->
+  <link name="Base_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="3" />
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="black" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Base_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Base_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Waist_Yaw_Link">
+    <inertial>
+      <origin xyz="0.011694814 -0.023786125 0.046361293" rpy="0.259968702 0.428240346 2.35356093" />
+      <mass value="3.62644339" />
+      <inertia ixx="0.0313122248" iyy="0.0219634813" izz="0.0126712939" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="black" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Waist_Yaw_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Waist_Yaw_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Waist_Pitch_Back_Link">
+    <inertial>
+      <origin xyz="0.020387801 0.000182755 0.158712024" rpy="-0.00268672515 0.0134046624 0.00215068429" />
+      <mass value="0.9409332" />
+      <inertia ixx="0.0121847512" iyy="0.0101940477" izz="0.00248120117" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Waist_Pitch_Back_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="Waist_Lower_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.029734297 0.002246639 0.109363279" rpy="-0.125031374 -0.0109701097 1.50827196" />
+      <mass value="5.75979036" />
+      <inertia ixx="0.107743752" iyy="0.0995418049" izz="0.0203734433" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Waist_Pitch_Front_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Waist_Pitch_Front_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Waist_Upper_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.020961853 -0.005075656 0.111515576" rpy="1.71399954 0.00014479043 1.49498478" />
+      <mass value="3.24744786" />
+      <inertia ixx="0.0372286233" iyy="0.0288152723" izz="0.0179021045" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Chest_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Chest_Led.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Chest_Neck.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Chest_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Chest_Origin_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="Neck_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.014276891 -0.00569323584 0.046971122" rpy="-0.974004166 -1.3642791 -0.596855848" />
+      <mass value="0.370429008" />
+      <inertia ixx="0.000342447591" iyy="0.000981373088" izz="0.00103317932" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Pitch_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Pitch_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Neck_Yaw_Link">
+    <inertial>
+      <origin xyz="0.032970912 0.000181456162 0.052561074" rpy="0.210847606 -1.35024786 3.08985965" />
+      <mass value="1.88499431" />
+      <inertia ixx="0.00580839306" iyy="0.00730382736" izz="0.00743577958" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Yaw_Face.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Yaw_Head.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Yaw_Led.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Neck_Yaw_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="realsense_link" />
+  <link name="orbbec_link" />
+  <link name="zed_camera_link" />
+  <link name="L_Shoulder_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.000686130119 0.0819396256 -0.0899573321" rpy="-3.05124966 -1.10123956 -1.54280736" />
+      <mass value="1.01542188" />
+      <inertia ixx="0.00264145738" iyy="0.00733577811" izz="0.00793364312" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="black" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Shoulder_Pitch_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Shoulder_Pitch_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Shoulder_Pitch_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Shoulder_Pitch_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Shoulder_Pitch_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Shoulder_RollYaw_Link">
+    <inertial>
+      <origin xyz="0.000160413191 0.0686825702 0.0188238119" rpy="-1.52593422 -0.900955603 1.57347843" />
+      <mass value="2.86901452" />
+      <inertia ixx="0.00692810384" iyy="0.0152241891" izz="0.0164014801" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Upper_Arm_Link">
+    <inertial>
+      <origin xyz="-0.0246608388 -0.205755422 0.000177597222" rpy="1.55892465 0.000508974155 1.66012809" />
+      <mass value="3.54427479" />
+      <inertia ixx="0.00712849772" iyy="0.0463515209" izz="0.0470135211" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Elbow_Link">
+    <inertial>
+      <origin xyz="0.000273569267 -0.000297233352 -0.0104672555" rpy="-1.5929181 -0.441076365 -0.0115107406" />
+      <mass value="0.6587083" />
+      <inertia ixx="0.000524412729" iyy="0.000801415009" izz="0.000963157594" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Elbow_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Elbow_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Forearm_Link">
+    <inertial>
+      <origin xyz="-0.0144993411 -0.000108724879 -0.108832056" rpy="0.00392132108 -0.00146486245 0.00580142139" />
+      <mass value="2.62656067" />
+      <inertia ixx="0.00230568267" iyy="0.01107338" izz="0.0118161332" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Wrist_Roll_Link">
+    <inertial>
+      <origin xyz="-0.000400408378 0.000299906513 -0.0230000518" rpy="-0.943982574 -0.0797611055 1.63328276" />
+      <mass value="0.172" />
+      <inertia ixx="1.77146901e-05" iyy="3.3688034e-05" izz="4.65972759e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Wrist_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.0115007879 -0.00610009349 -0.101300061" rpy="0.308244513 -1.54336716 -0.28452356" />
+      <mass value="0.97383" />
+      <inertia ixx="0.000570137469" iyy="0.00137983739" izz="0.00175102514" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Palm_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Back_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Back_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Back_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision4.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision5.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision6.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Frame_Collision7.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Pad_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Pad_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Palm_Pad_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Thumb_Yaw_Link">
+    <inertial>
+      <origin xyz="-7.001e-06 0.002747764 -0.019328997" rpy="-0.0133832376 -0.302264329 1.60143597" />
+      <mass value="0.032789432" />
+      <inertia ixx="1.04786294e-05" iyy="1.04406183e-05" izz="1.50097565e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Yaw_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Thumb_Proximal_Link">
+    <inertial>
+      <origin xyz="-5.9101e-05 0.015021659 0.007733297" rpy="1.84366861 -0.00399944438 -0.00259407196" />
+      <mass value="0.027231496" />
+      <inertia ixx="8.18647506e-06" iyy="7.02673901e-06" izz="1.95160136e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Proximal_Collision4.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Thumb_Middle_Link">
+    <inertial>
+      <origin xyz="4.85e-07 0.006779487 -0.00176946" rpy="-3.1374873 -1.50554574 -1.57490171" />
+      <mass value="0.009930981" />
+      <inertia ixx="8.84655879e-07" iyy="8.10963655e-07" izz="3.27075167e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Thumb_Distal_Link">
+    <inertial>
+      <origin xyz="-1.01347e-07 0.00631648294 0.00338021844" rpy="1.89086086e-06 0.0734216786 -1.57079968" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Thumb_Fingertip">
+    <inertial>
+      <origin xyz="3.152981e-06 0.00262185453 0.00473897492" rpy="0.00441058171 0.215178486 -1.56007408" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099227e-08" iyy="4.7615447e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/L_Thumb_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Index_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Index_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Index_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Index_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Index_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Middle_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Middle_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Middle_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Middle_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Middle_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Ring_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Ring_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Ring_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Ring_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Ring_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Little_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Little_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02175" />
+      <inertia ixx="6.0529609e-06" iyy="5.93820155e-06" izz="8.06642042e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Little_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Little_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="L_Little_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Shoulder_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.000687909151 -0.081935415 -0.0899577439" rpy="-0.0903389775 -1.10125191 1.54281112" />
+      <mass value="1.01542188" />
+      <inertia ixx="0.00264145738" iyy="0.00733577811" izz="0.00793364312" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="black" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Shoulder_Pitch_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Shoulder_Pitch_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Shoulder_Pitch_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Shoulder_Pitch_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Shoulder_Pitch_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Shoulder_RollYaw_Link">
+    <inertial>
+      <origin xyz="-5.3429045e-05 0.0686819045 0.0188224636" rpy="-1.52593175 -0.900958866 1.5734765" />
+      <mass value="2.86901452" />
+      <inertia ixx="0.00692810384" iyy="0.0152241891" izz="0.0164014801" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Roll_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Upper_Arm_Link">
+    <inertial>
+      <origin xyz="-0.0246605213 -0.205753832 -3.64099093e-05" rpy="1.55892478 0.000510508194 1.66013135" />
+      <mass value="3.54427479" />
+      <inertia ixx="0.00712849772" iyy="0.0463515209" izz="0.0470135211" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Shoulder_Yaw_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Elbow_Link">
+    <inertial>
+      <origin xyz="0.00027395637 -8.28931942e-05 -0.0104687781" rpy="-1.59291635 -0.441079606 -0.0115114853" />
+      <mass value="0.6587083" />
+      <inertia ixx="0.000524412729" iyy="0.000801415009" izz="0.000963157594" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Elbow_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Elbow_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Forearm_Link">
+    <inertial>
+      <origin xyz="-0.0144984777 0.000105840034 -0.108830582" rpy="0.00392284229 -0.00146813019 0.00580141916" />
+      <mass value="2.62656067" />
+      <inertia ixx="0.00230568267" iyy="0.01107338" izz="0.0118161332" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Black.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Yaw_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Wrist_Roll_Link">
+    <inertial>
+      <origin xyz="-0.000400408378 -0.000299906513 -0.0230000518" rpy="-0.943982574 -0.0797611055 1.63328276" />
+      <mass value="0.172" />
+      <inertia ixx="1.77146901e-05" iyy="3.3688034e-05" izz="4.65972759e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Wrist_Pitch_Link">
+    <inertial>
+      <origin xyz="-0.0115007879 0.00610009349 -0.101300061" rpy="0.308244513 1.54336716 -2.85706909" />
+      <mass value="0.97383" />
+      <inertia ixx="0.000570137469" iyy="0.00137983739" izz="0.00175102514" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Wrist_Pitch_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Palm_Link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Back_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Back_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Back_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision4.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision5.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision6.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Frame_Collision7.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Pad_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Pad_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Palm_Pad_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Thumb_Yaw_Link">
+    <inertial>
+      <origin xyz="-7.001e-06 -0.002747764 -0.019328997" rpy="-0.0133832376 0.302264329 1.54015668" />
+      <mass value="0.032789432" />
+      <inertia ixx="1.04786294e-05" iyy="1.04406183e-05" izz="1.50097565e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Yaw_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Yaw_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Thumb_Proximal_Link">
+    <inertial>
+      <origin xyz="-5.9101e-05 -0.015021659 0.007733297" rpy="1.29792405 -0.00399944438 0.00259407196" />
+      <mass value="0.027231496" />
+      <inertia ixx="8.18647506e-06" iyy="7.02673901e-06" izz="1.95160136e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Collision1.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Collision3.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Proximal_Collision4.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Thumb_Middle_Link">
+    <inertial>
+      <origin xyz="4.85e-07 -0.006779487 -0.00176946" rpy="-0.00410535232 -1.50554574 1.57490171" />
+      <mass value="0.009930981" />
+      <inertia ixx="8.84655879e-07" iyy="8.10963655e-07" izz="3.27075167e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Thumb_Distal_Link">
+    <inertial>
+      <origin xyz="1.01347e-07 -0.00631648294 0.00338021844" rpy="-1.89086086e-06 -0.0734216786 -1.57079968" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Thumb_Fingertip">
+    <inertial>
+      <origin xyz="-3.152981e-06 -0.00262185453 0.00473897492" rpy="-0.00441058171 -0.215178486 -1.56007408" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099227e-08" iyy="4.7615447e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/R_Thumb_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Index_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Index_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Index_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Index_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Index_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Middle_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Middle_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Middle_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Middle_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Middle_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Ring_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Ring_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02387" />
+      <inertia ixx="6.64295065e-06" iyy="6.51700556e-06" izz="8.85266462e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Ring_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Ring_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Ring_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Little_Roll_Link">
+    <inertial>
+      <origin xyz="-0.001315071 0.000324987 -0.001749841" rpy="-1.83820676 -1.15147144 -3.04825548" />
+      <mass value="0.00611" />
+      <inertia ixx="1.97980083e-07" iyy="1.35717767e-07" izz="1.02445316e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Roll_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Little_Proximal_Link">
+    <inertial>
+      <origin xyz="-0.005831596 4.2198e-05 -0.01921192" rpy="-0.179018007 0.00504849843 1.59163888" />
+      <mass value="0.02175" />
+      <inertia ixx="6.0529609e-06" iyy="5.93820155e-06" izz="8.06642042e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="white" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_White.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Proximal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Little_Middle_Link">
+    <inertial>
+      <origin xyz="-0.00171781 1.917e-06 -0.00601352" rpy="0.000304271917 0.123271993 -0.00123069697" />
+      <mass value="0.00977" />
+      <inertia ixx="7.39580106e-07" iyy="6.70752565e-07" izz="3.19274971e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Middle_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Little_Distal_Link">
+    <inertial>
+      <origin xyz="-0.00338021844 -1.01347e-07 -0.00631648294" rpy="4.75686048e-05 -1.49737465 -4.55548221e-05" />
+      <mass value="0.002798397" />
+      <inertia ixx="4.70980262e-08" iyy="1.46843482e-07" izz="1.68688831e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <material name="gray" />
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Gray.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="R_Little_Fingertip">
+    <inertial>
+      <origin xyz="-0.00473897492 2.5490605e-05 -0.00262173251" rpy="-0.00590371175 -1.35560674 0.0100764415" />
+      <mass value="0.001595432" />
+      <inertia ixx="3.94099232e-08" iyy="4.76154475e-08" izz="7.05744633e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Pad.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://allex_description/meshes/Finger_Distal_Collision2.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="realsense_color_optical_frame" />
+  <link name="realsense_depth_optical_frame" />
+  <link name="orbbec_color_optical_frame" />
+  <link name="orbbec_depth_optical_frame" />
+  <link name="zed_left_camera_optical_frame" />
+</robot>
