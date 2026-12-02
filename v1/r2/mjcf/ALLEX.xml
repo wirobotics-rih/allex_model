@@ -1,5 +1,5 @@
 <mujoco model="ALLEX">
-  <!-- ALLEX model_version 1.2.0 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
+  <!-- ALLEX model_version 1.2.1 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
   <!-- Compiler settings -->
   <compiler angle="radian" autolimits="true" meshdir="../meshes" />
   <option timestep="0.002" integrator="implicitfast" />
@@ -519,7 +519,7 @@
                   <geom class="visual" material="white" mesh="Shoulder_RollYaw_White"/>
 
                   <body name="R_Upper_Arm_Link" pos="0.1365 0 0.0315">
-                    <inertial pos="0.0013  0.0003 -0.1955" quat="0.6928881439341 -0.01123129209145 0.7209187267705 0.007487821119587" mass="3.51" diaginertia="0.00628150 0.029898693 0.030695144" /><joint name="R_Shoulder_Yaw_Joint" axis="0 0 1" range="-1.745329 3.316126" armature="0.050390311" frictionloss="1" damping="0" actuatorfrcrange="-120 120" actuatorgravcomp="true" />
+                    <inertial pos="0.0013  0.0003 -0.1955" quat="0.6928881439341 -0.01123129209145 0.7209187267705 0.007487821119587" mass="3.51" diaginertia="0.006281650 0.029898693 0.030695144" /><joint name="R_Shoulder_Yaw_Joint" axis="0 0 1" range="-1.745329 3.316126" armature="0.050390311" frictionloss="1" damping="0" actuatorfrcrange="-120 120" actuatorgravcomp="true" />
                     <geom class="collision" mesh="Upper_Arm_Collision1"/>
                     <geom class="collision" mesh="Upper_Arm_Collision2"/>
                     <geom class="collision" mesh="Upper_Arm_Collision3"/>
