@@ -1,5 +1,5 @@
 <mujoco model="ALLEX">
-  <!-- ALLEX model_version 1.2.1 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
+  <!-- ALLEX model_version 1.2.0 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
   <!-- Compiler settings -->
   <compiler angle="radian" autolimits="true" meshdir="../meshes" />
   <option timestep="0.002" integrator="implicitfast" />

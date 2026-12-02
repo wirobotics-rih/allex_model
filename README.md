@@ -17,7 +17,7 @@ Isaac / OpenUSD ecosystem, and stays consistent for ROS 2 tooling (RViz, MoveIt)
 - 60 revolute joints total; 12 are passively coupled — 10 finger couplings plus
   2 waist-linkage joints (see [Joint coupling](#joint-coupling)).
 - Two hardware revisions, each in its own folder: **`v1/r1`** (`1.1.0`, research-prototype v1)
-  and **`v1/r2`** (`1.2.1`, research-prototype v2) — see [Versioning](#versioning).
+  and **`v1/r2`** (`1.2.0`, research-prototype v2) — see [Versioning](#versioning).
 
 > This is a simulation model of **ALLEX**, the humanoid robot under development at
 > WIRobotics. The hardware is currently at **research-prototype v2**, with a limited

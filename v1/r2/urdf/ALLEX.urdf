@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- ALLEX model_version 1.2.1 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
+<!-- ALLEX model_version 1.2.0 (v1-r2) — generated from internal SSoT; do not edit by hand. -->
 <robot name="ALLEX" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- Global Material Definitions -->
   <material name="white">
