@@ -135,6 +135,38 @@ however, differ by runtime:
   [Joint coupling](#joint-coupling)). Newton support in Isaac Sim is itself experimental —
   prefer MJCF or URDF for now.
 
+## Control modes: Direct and Spline
+
+ALLEX joints are driven by one control law, a PD servo with a velocity reference and a
+feed-forward torque:
+
+$$
+\tau = k_p\,(q_{\mathrm{desired}} - q) + k_d\,(\dot{q}_{\mathrm{desired}} - \dot{q}) + \tau_{\mathrm{ff}}
+$$
+
+The common simulator position servo (e.g. MuJoCo's `<position kp kv>`, used by the MJCF here) is
+the special case $\dot{q}_{\mathrm{desired}} = 0$: $\tau = k_p\,(q_{\mathrm{desired}} - q) - k_d\,\dot{q}$,
+where $k_d$ acts only as damping.
+
+When the trajectory is generated outside the robot and streamed to it, the controller runs in one
+of two modes. They differ in **how large the command steps are**, not in whether
+$\dot{q}_{\mathrm{desired}}$ is used:
+
+| | Direct | Spline |
+|---|---|---|
+| Command handling | external commands are passed through as-is (stepwise) | the controller interpolates the commands into a smooth 1 kHz trajectory |
+| Added delay | none | small (interpolation) |
+| Step size seen by the servo | set by the sender's rate — large at 50–100 Hz | always a 1 kHz step, regardless of the sender's rate |
+| Gains | each step is multiplied by $k_p$, so $k_p$ is limited and more $k_d$ is needed to suppress overshoot/vibration | the full gains can be used |
+
+Sending Direct commands at 1 kHz gives the same steps as Spline, so the same gains apply.
+
+**To command Spline-style motion, provide `qd_desired`** ($\dot{q}_{\mathrm{desired}}$, the
+trajectory's own velocity) together with `q_desired`. A command with no `qd_desired` is treated
+as $\dot{q}_{\mathrm{desired}} = 0$, a stationary step. In MuJoCo, the stock `<position>` actuator
+cannot take a velocity reference; compute the torque above yourself, or split it into a
+`position` (kp) plus a `velocity` (kv) actuator.
+
 ## Joint coupling
 
 Two passive couplings are baked into the model:

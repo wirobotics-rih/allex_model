@@ -14,6 +14,12 @@ stiffness/damping hold the same values). Every example uses the same law,
 `τ = kp·(q_des − q) − kd·q̇` — a position servo with **no velocity target** (`dq_target = 0`), the
 standard RL sim-to-real convention — with gravity compensation fed forward.
 
+This is the special case `q̇_desired = 0` of the robot's full law
+`τ = kp·(q_desired − q) + kd·(q̇_desired − q̇) + τ_ff`. To command **Spline**-style motion instead,
+also provide **`qd_desired`** (the trajectory's own velocity — the motions' `qd`) as the velocity
+reference. See **Control modes: Direct and Spline** in the top-level README for how the two modes
+differ.
+
 ## `mujoco/replay.py` — recorded-motion playback (MuJoCo)
 
 Dynamic playback with native MuJoCo actuators: loads `mjcf/scene.xml` (`ALLEX.xml`, one
@@ -90,21 +96,21 @@ python isaac/replay_newton.py --gui   # in an Isaac Sim + IsaacLab env; omit --g
 ALLEX supports **MIT Mode** actuator control — a feed-forward torque plus a PD term,
 `τ = τ_ff + kp·(q_des − q) + kv·(q̇_des − q̇)`. These demos are a simple showcase of it: each
 example applies a gravity-compensation torque as the feed-forward `τ_ff` on top of PD tracking of
-the recorded position / velocity targets (`q_des`/`q̇_des`) — the same control scheme the robot
-runs. The motions below are pre-sampled joint trajectories as `*.npz`:
+the recorded positions (`q_des`), with the velocity reference left at 0 (see [Control law](#control-law)).
+The motions below are pre-sampled joint trajectories as `*.npz`:
 
 | key | meaning |
 |---|---|
 | `joint_names` | `[ndof]` joint names — map the columns onto the MJCF/URDF/USD by name |
 | `dt` | sample period [s] |
 | `q` | `[frames, ndof]` joint positions [rad] |
-| `qd` | `[frames, ndof]` reference joint velocity [rad/s] (error-term D reference) |
+| `qd` | `[frames, ndof]` reference joint velocity [rad/s] (use as `qd_desired` for Spline-style commands) |
 | `kp` | `[frames, ndof]` per-frame PD position gain (optional; the motion lowers it for compliant phases) |
 | `kv` | `[frames, ndof]` per-frame PD velocity gain (optional) |
 
 Dense joint trajectories sampled at 200 Hz. `qd` is the **analytic spline velocity** from the bake
-(the trajectory's own derivative, not a finite difference); the examples feed it as the error-term
-D reference. `kp`/`kv` appear only when a motion drives the gains on the fly; without them the
+(the trajectory's own derivative, not a finite difference). The examples do not use it (velocity
+reference 0); feed it as `qd_desired` to replay the motion Spline-style. `kp`/`kv` appear only when a motion drives the gains on the fly; without them the
 examples use the model's nominal gains.
 
 - `demo1.npz` — ~43 s ALLEX upper-body motion with per-frame `kp`/`kv` (the motion lowers the gains
