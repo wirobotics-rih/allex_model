@@ -71,7 +71,8 @@ git clone https://github.com/wirobotics-rih/allex_model.git
 If you cloned without Git LFS, each `ALLEX.usd` is a small text pointer file instead of the
 model and will fail to open — run `git lfs pull` inside the repository to fetch the real files.
 MJCF/URDF users don't need Git LFS (`GIT_LFS_SKIP_SMUDGE=1 git clone …` skips the USD download).
-GitHub's **Download ZIP** may also contain only the pointer files — use `git clone` for USD.
+GitHub's **Download ZIP** and the **Source code** archives on the Releases page include the real
+USD files, so they work without Git LFS.
 
 ## Quick start
 
