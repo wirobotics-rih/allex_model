@@ -1858,7 +1858,7 @@
   </link>
   <link name="R_Wrist_Roll_Link">
     <inertial>
-      <origin xyz="-0.0004 -0.0003 -0.023" rpy="1.66916973 0.624513123 0.120127939" />
+      <origin xyz="-0.0004 -0.0003 -0.023" rpy="-1.66916973 0.624513123 -0.120127939" />
       <mass value="0.172" />
       <inertia ixx="4.65972759e-05" iyy="3.3688034e-05" izz="1.77146901e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>

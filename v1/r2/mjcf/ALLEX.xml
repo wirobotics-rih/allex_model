@@ -551,7 +551,7 @@
                         <geom class="visual" material="white" mesh="Forearm_White"/>
 
                         <body name="R_Wrist_Roll_Link" pos="-0.0085 0 -0.2725">
-                          <inertial pos="-0.0004 -0.0003 -0.0230" mass="0.172" quat="0.6515269405 0.6915297445 0.2482436165 -0.1888765872" diaginertia="4.659727589e-05 3.368803397e-05 1.771469014e-05"/>
+                          <inertial pos="-0.0004 -0.0003 -0.0230" mass="0.172" quat="0.6515269405 -0.6915297445 0.2482436165 0.1888765872" diaginertia="4.659727589e-05 3.368803397e-05 1.771469014e-05"/>
                           <joint name="R_Wrist_Roll_Joint" axis="1 0 0" range="-0.872665 0.872665" armature="0.001750703" frictionloss="0.3" damping="0" actuatorfrcrange="-20 20" actuatorgravcomp="true" />
                           <geom class="collision" mesh="Wrist_Roll_Collision"/>
                           <geom class="visual" material="gray" mesh="Wrist_Roll_Gray"/>
