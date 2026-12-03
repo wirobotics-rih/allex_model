@@ -164,7 +164,8 @@ Sending Direct commands at 1 kHz gives the same steps as Spline, so the same gai
 
 The 1 kHz above is the rate of the real robot's controller, not of the simulation. The MJCF steps
 at 500 Hz (`timestep="0.002"`), and the recorded motions in `examples/` are sampled at 200 Hz;
-`replay.py` steps the simulation once per motion sample, which corresponds to Direct at 200 Hz.
+`examples/mujoco/replay.py` sets the simulation step to the motion's sample period (200 Hz) and
+sends one sample per step with $\dot{q}_{\mathrm{desired}} = 0$.
 
 **To command Spline-style motion, provide `qd_desired`** ($\dot{q}_{\mathrm{desired}}$, the
 trajectory's own velocity) together with `q_desired`. A command with no `qd_desired` is treated
