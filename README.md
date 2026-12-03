@@ -162,11 +162,20 @@ $\dot{q}_{\mathrm{desired}}$ is used:
 
 Sending Direct commands at 1 kHz gives the same steps as Spline, so the same gains apply.
 
+The 1 kHz above is the rate of the real robot's controller, not of the simulation. The MJCF steps
+at 500 Hz (`timestep="0.002"`), and the recorded motions in `examples/` are sampled at 200 Hz;
+`replay.py` steps the simulation once per motion sample, which corresponds to Direct at 200 Hz.
+
 **To command Spline-style motion, provide `qd_desired`** ($\dot{q}_{\mathrm{desired}}$, the
 trajectory's own velocity) together with `q_desired`. A command with no `qd_desired` is treated
 as $\dot{q}_{\mathrm{desired}} = 0$, a stationary step. In MuJoCo, the stock `<position>` actuator
-cannot take a velocity reference; compute the torque above yourself, or split it into a
-`position` (kp) plus a `velocity` (kv) actuator.
+cannot take a velocity reference. With the MJCF here, the simplest way is to keep the actuators as
+they are and add the missing term yourself: the `<position kp kv>` actuator already produces
+$k_p\,(q_{\mathrm{desired}} - q) - k_d\,\dot{q}$, so adding
+$k_d\,\dot{q}_{\mathrm{desired}}$ to `qfrc_applied` for that joint gives the full law. Note that
+`qfrc_applied` is not clamped by the joint torque limit (`actuatorfrcrange`). Alternatively, split
+each actuator into a `position` (kp) plus a `velocity` (kv) actuator — in that case set `kv="0"` on
+the existing `<position>` actuator, otherwise the damping is applied twice.
 
 ## Joint coupling
 
