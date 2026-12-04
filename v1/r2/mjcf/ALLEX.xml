@@ -193,7 +193,7 @@
             <geom class="visual" material="white" mesh="Chest_White"/>
 
             <body name="Chest_Origin_Link" pos="0.0415 0 0.149">
-              <inertial pos="0 0 0" mass="0" diaginertia="0.001 0.001 0.001"/>
+              <inertial pos="0 0 0" mass="0" diaginertia="1e-9 1e-9 1e-9"/>
 
               <body name="Neck_Pitch_Link" pos="-0.0335 0 0.1380804">
                 <inertial pos="-0.014276891 -0.005693118 0.046971122" mass="0.370429008" quat="0.703362819 0.1012479509 0.01932232739 0.7033180255" diaginertia="0.001033179321 0.0009813730878 0.0003424475908"/>
@@ -294,7 +294,7 @@
                             <geom class="visual" material="gray" mesh="Wrist_Pitch_Gray"/>
 
                             <body name="L_Palm_Link" pos="0.0045 0 -0.095">
-                            <inertial pos="0 0 0" mass="0" diaginertia="0.001 0.001 0.001"/>
+                            <inertial pos="0 0 0" mass="0" diaginertia="1e-9 1e-9 1e-9"/>
                             <geom class="collision" mesh="L_Palm_Back_Collision1"/>
                             <geom class="collision" mesh="L_Palm_Back_Collision2"/>
                             <geom class="collision" mesh="L_Palm_Back_Collision3"/>
@@ -565,7 +565,7 @@
                             <geom class="visual" material="gray" mesh="Wrist_Pitch_Gray"/>
 
                             <body name="R_Palm_Link" pos="0.0045 0 -0.095">
-                            <inertial pos="0 0 0" mass="0" diaginertia="0.001 0.001 0.001"/>
+                            <inertial pos="0 0 0" mass="0" diaginertia="1e-9 1e-9 1e-9"/>
                             <geom class="collision" mesh="R_Palm_Back_Collision1"/>
                             <geom class="collision" mesh="R_Palm_Back_Collision2"/>
                             <geom class="collision" mesh="R_Palm_Back_Collision3"/>
