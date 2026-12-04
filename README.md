@@ -16,7 +16,8 @@ Isaac / OpenUSD ecosystem, and stays consistent for ROS 2 tooling (RViz, MoveIt)
   2-DOF neck.
 - 60 revolute joints total; 12 are passively coupled — 10 finger couplings plus
   2 waist-linkage joints (see [Joint coupling](#joint-coupling)).
-- Current version: **v0.2.0** (pre-release; see [Versioning](#versioning)).
+- Two hardware revisions, each in its own folder: **`v1/r1`** (`1.1.0`, research-prototype v1)
+  and **`v1/r2`** (`1.2.0`, research-prototype v2) — see [Versioning](#versioning).
 
 > This is a simulation model of **ALLEX**, the humanoid robot under development at
 > WIRobotics. The hardware is currently at **research-prototype v2**, with a limited
@@ -41,31 +42,51 @@ force while writing, grasping, and opening a can.
 
 ```
 allex_model/
-├─ mjcf/
-│  ├─ ALLEX.xml      # robot model (MuJoCo)
-│  └─ scene.xml      # ALLEX.xml + ground plane, lighting (load this one)
-├─ urdf/
-│  └─ ALLEX.urdf     # robot model (ROS 2 / RViz / MoveIt — kinematics, not dynamics)
-├─ usd/
-│  └─ ALLEX.usd      # robot model (Isaac Sim / OpenUSD) — EXPERIMENTAL
-├─ meshes/           # tessellated visual + collision geometry (STL)
-├─ examples/         # runnable examples (MuJoCo motion replay) + recorded motions
+├─ v1/                     # product line: ALLEX
+│  ├─ r1/                  # hardware revision 1 (research-prototype v1)
+│  │  ├─ mjcf/
+│  │  │  ├─ ALLEX.xml      # robot model (MuJoCo)
+│  │  │  └─ scene.xml      # ALLEX.xml + ground plane, lighting (load this one)
+│  │  ├─ urdf/
+│  │  │  └─ ALLEX.urdf     # robot model (ROS 2 / RViz / MoveIt — kinematics, not dynamics)
+│  │  ├─ usd/
+│  │  │  └─ ALLEX.usd      # robot model (Isaac Sim / OpenUSD) — EXPERIMENTAL
+│  │  ├─ meshes/           # tessellated visual + collision geometry (STL)
+│  │  └─ examples/         # runnable examples (motion replay) + recorded motions
+│  └─ r2/                  # hardware revision 2 (research-prototype v2) — same layout as r1
 ├─ LICENSE
 └─ MESHES-LICENSE
 ```
+
+## Getting the files
+
+The USD models (`v1/*/usd/*.usd`) are stored with **[Git LFS](https://git-lfs.com)**; all other
+files (MJCF, URDF, meshes, examples) are regular Git files. Install Git LFS once before cloning:
+
+```bash
+git lfs install                     # once per machine (after installing git-lfs, e.g. apt install git-lfs)
+git clone https://github.com/wirobotics-rih/allex_model.git
+```
+
+If you cloned without Git LFS, each `ALLEX.usd` is a small text pointer file instead of the
+model and will fail to open — run `git lfs pull` inside the repository to fetch the real files.
+MJCF/URDF users don't need Git LFS (`GIT_LFS_SKIP_SMUDGE=1 git clone …` skips the USD download).
+GitHub's **Download ZIP** and the **Source code** archives on the Releases page include the real
+USD files, so they work without Git LFS.
 
 ## Quick start
 
 **MuJoCo**
 ```python
 import mujoco
-model = mujoco.MjModel.from_xml_path("mjcf/scene.xml")
+model = mujoco.MjModel.from_xml_path("v1/r2/mjcf/scene.xml")
 data  = mujoco.MjData(model)
-# or: python -m mujoco.viewer --mjcf=mjcf/scene.xml
+# or: python -m mujoco.viewer --mjcf=v1/r2/mjcf/scene.xml
 ```
 
 For a runnable demo — recorded-motion playback under PD position control with
-gravity-compensation feed-forward — see [`examples/`](./examples/).
+gravity-compensation feed-forward — see [`v1/r2/examples/`](./v1/r2/examples/) (each revision
+ships its own `examples/`).
 
 **ROS 2 / RViz / MoveIt**
 
@@ -83,7 +104,7 @@ dynamics, use MJCF or USD.
 **Isaac Sim / OpenUSD** *(experimental)*
 ```python
 from pxr import Usd
-stage = Usd.Stage.Open("usd/ALLEX.usd")
+stage = Usd.Stage.Open("v1/r2/usd/ALLEX.usd")
 ```
 > The USD export is experimental and still being validated — see
 > [Per-format notes](#per-format-notes). Prefer MJCF or URDF for now.
@@ -110,10 +131,83 @@ however, differ by runtime:
 - **USD (Isaac Sim / OpenUSD) — experimental.** Both a PhysX and a Newton/MJC schema are
   emitted. Drive gains follow the UsdPhysics convention — **per-degree** units (the
   radian-space `kp`/`kv` scaled by π/180) — and the same values apply to both the PhysX and
-  Newton backends, which convert to their internal units on import. The finger coupling is a
-  linear approximation in both schemas, matching the URDF (see
-  [Joint coupling](#joint-coupling)). Newton support in Isaac Sim is itself experimental —
+  Newton backends, which convert to their internal units on import. The finger coupling depends on
+  the backend: PhysX reads a linear approximation (as in the URDF), and Newton with its MuJoCo
+  solver reads the exact polynomial of the MJCF (see [Joint coupling](#joint-coupling)). Newton support in Isaac Sim is itself experimental —
   prefer MJCF or URDF for now.
+
+## Control modes: Direct and Spline
+
+ALLEX joints are driven by one control law, a PD servo with a velocity reference and a
+feed-forward torque:
+
+$$
+\tau = k_p\,(q_{\mathrm{desired}} - q) + k_d\,(\dot{q}_{\mathrm{desired}} - \dot{q}) + \tau_{\mathrm{ff}}
+$$
+
+The common simulator position servo (e.g. MuJoCo's `<position kp kv>`, used by the MJCF here) is
+the special case $\dot{q}_{\mathrm{desired}} = 0$: $\tau = k_p\,(q_{\mathrm{desired}} - q) - k_d\,\dot{q}$,
+where $k_d$ acts only as damping.
+
+When the trajectory is generated outside the robot and streamed to it, the controller runs in one
+of two modes. They differ in **how large the command steps are**, not in whether
+$\dot{q}_{\mathrm{desired}}$ is used:
+
+| | Direct | Spline |
+|---|---|---|
+| Command handling | external commands are passed through as-is (stepwise) | the controller interpolates the commands into a smooth 1 kHz trajectory |
+| Added delay | none | small (interpolation) |
+| Step size seen by the servo | set by the sender's rate — large at 50–100 Hz | always a 1 kHz step, regardless of the sender's rate |
+| Gains | each step is multiplied by $k_p$, so $k_p$ is limited and more $k_d$ is needed to suppress overshoot/vibration | the full gains can be used |
+
+Sending Direct commands at 1 kHz gives the same steps as Spline, so the same gains apply.
+
+The 1 kHz above is the rate of the real robot's controller, not of the simulation. The MJCF steps
+at 500 Hz (`timestep="0.002"`), and the recorded motions in `examples/` are sampled at 200 Hz;
+`examples/mujoco/replay.py` sets the simulation step to the motion's sample period (200 Hz) and
+sends one sample per step with $\dot{q}_{\mathrm{desired}} = 0$.
+
+**To command Spline-style motion, provide `qd_desired`** ($\dot{q}_{\mathrm{desired}}$, the
+trajectory's own velocity) together with `q_desired`. A command with no `qd_desired` is treated
+as $\dot{q}_{\mathrm{desired}} = 0$, a stationary step. In MuJoCo, the stock `<position>` actuator
+cannot take a velocity reference. With the MJCF here, the simplest way is to keep the actuators as
+they are and add the missing term yourself: the `<position kp kv>` actuator already produces
+$k_p\,(q_{\mathrm{desired}} - q) - k_d\,\dot{q}$, so adding
+$k_d\,\dot{q}_{\mathrm{desired}}$ to `qfrc_applied` for that joint gives the full law. Note that
+`qfrc_applied` is not clamped by the joint torque limit (`actuatorfrcrange`). Alternatively, split
+each actuator into a `position` (kp) plus a `velocity` (kv) actuator — in that case set `kv="0"` on
+the existing `<position>` actuator, otherwise the damping is applied twice.
+
+## Gravity compensation
+
+The default gains are **impedance-style**: they are tuned to be compliant rather than stiff, as on
+the real robot, and they assume that the controller adds a gravity-compensation feed-forward torque
+($\tau_{\mathrm{ff}}$ in the control law above). **Gravity compensation is not built into the model
+files.** If you drive the position actuators without it, the arms sag under their own weight — about
+6° at the shoulder on `v1/r2` with the arm held out forward.
+
+The 14 arm joints of the MJCF carry `actuatorgravcomp="true"`. That attribute only says that a
+gravity-compensation force, when one is enabled, counts as actuator force and is limited by
+`actuatorfrcrange`. No body sets `gravcomp`, so it has no effect as published.
+
+Two ways to add the compensation in MuJoCo — use one, not both:
+
+- **In your controller**, as the examples do: compute the gravity torque for the current pose and add
+  it as a feed-forward torque. See `examples/mujoco/replay.py`, which also shifts the torque limit so
+  that it covers PD plus compensation.
+- **With MuJoCo's built-in `gravcomp`**: set it on the bodies when loading the model.
+  ```python
+  import mujoco
+  spec = mujoco.MjSpec.from_file("v1/r2/mjcf/scene.xml")
+  for body in spec.bodies:
+      if body.name != "world":
+          body.gravcomp = 1
+  model = spec.compile()
+  ```
+  This gives the same result as the feed-forward in the example; on the 14 arm joints the
+  compensation then goes through the actuator torque limit.
+
+For USD (PhysX / Newton), compensate in your controller; see `examples/isaac/`.
 
 ## Joint coupling
 
@@ -130,19 +224,27 @@ differently to match each runtime:
 | Format | Finger coupling representation |
 |---|---|
 | MJCF | exact **polynomial** (`equality` joint, quartic) |
-| URDF, USD (PhysX and Newton schemas) | **linear approximation** (least-squares fit through the origin over the full range of motion) |
+| USD read by Newton (MuJoCo solver) | the same exact **polynomial** (`MjcEqualityJointAPI`) |
+| URDF, USD read by PhysX | **linear approximation** (least-squares fit through the origin over the full range of motion) |
 
-Only the MJCF carries the exact polynomial; for URDF and USD consumers the finger coupling
-is a linear approximation of it. Expect a small deviation away from the origin — if
+The MJCF and the USD's Newton/MJC schema carry the exact polynomial; for URDF and PhysX consumers
+the finger coupling is a linear approximation of it. Expect a small deviation away from the origin — if
 your application is sensitive to fingertip kinematics, validate against the MJCF model.
 
 ## Versioning
 
-Releases are tagged `vMAJOR.MINOR.PATCH`. The model is **pre-release** while ALLEX is in
-development: `0.MINOR` tracks the hardware prototype generation (`0.1` = research-prototype
-v1, `0.2` = research-prototype v2), each maintained on its own branch (`proto_v1`,
-`proto_v2`); `main` follows the latest generation. `1.0.0` will mark the research-edition
-release.
+Models are versioned `MAJOR.MINOR.PATCH`, and each hardware revision lives in its own folder
+`v<MAJOR>/r<MINOR>`; the version is also embedded in every model file (a banner comment in
+MJCF/URDF, `customLayerData` in USD).
+
+- **MAJOR** — product line (`1` = ALLEX); the `v<MAJOR>/` folder.
+- **MINOR** — hardware revision within the line; `1.N` = `v1/rN` (`1.1` = research-prototype
+  v1, `1.2` = research-prototype v2).
+- **PATCH** — a model-file update for the same hardware (e.g. re-measured inertia, friction or
+  gain corrections).
+
+Earlier releases (`0.1.x`, `0.2.x`) were published on the `proto_v1` / `proto_v2` branches
+with the model files at the repository root.
 
 ## Contributing
 
@@ -154,8 +256,8 @@ open an issue in this repository or contact the WIRobotics simulation team.
 
 ## License
 
-The robot description and configuration files (`mjcf/`, `urdf/`, `usd/`) are released under
+The robot description and configuration files (`v1/*/mjcf/`, `v1/*/urdf/`, `v1/*/usd/`) are released under
 the **BSD 3-Clause License** — see [LICENSE](./LICENSE). The 3D mesh geometry
-(`meshes/*.stl`, both visual and collision) is **not** BSD-licensed; it is provided as
+(`v1/*/meshes/*.stl`, both visual and collision) is **not** BSD-licensed; it is provided as
 reference geometry for evaluation only, under separate terms — see
 [MESHES-LICENSE](./MESHES-LICENSE).
