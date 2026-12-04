@@ -26,7 +26,7 @@
     <origin xyz="-0.04 0 0.15" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-0.5235988" upper="1.0471976" effort="0" velocity="0" />
+    <limit lower="-0.5235988" upper="1.0471976" effort="0" velocity="8" />
     <mimic joint="Waist_Lower_Pitch_Joint" multiplier="1" offset="0" />
   </joint>
   <joint name="Waist_Lower_Pitch_Joint" type="revolute">
@@ -43,7 +43,7 @@
     <origin xyz="0 0 0.32" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="-1.0471976" upper="0.5235988" effort="0" velocity="0" />
+    <limit lower="-1.0471976" upper="0.5235988" effort="0" velocity="8" />
     <mimic joint="Waist_Lower_Pitch_Joint" multiplier="-1" offset="0" />
   </joint>
   <joint name="Neck_Pitch_Joint" type="revolute">
@@ -148,7 +148,7 @@
     <origin xyz="0 0.022 0" rpy="0 0 0" />
     <axis xyz="-1 0 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.14964202" effort="0" velocity="0" />
+    <limit lower="0" upper="1.14964202" effort="0" velocity="8" />
     <mimic joint="L_Thumb_MCP_Joint" multiplier="0.731884995" offset="0" />
   </joint>
   <joint name="L_Index_ABAD_Joint" type="revolute">
@@ -181,7 +181,7 @@
     <origin xyz="0 -1.01e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="L_Index_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="L_Middle_ABAD_Joint" type="revolute">
@@ -214,7 +214,7 @@
     <origin xyz="0 -9e-09 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="L_Middle_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="L_Ring_ABAD_Joint" type="revolute">
@@ -247,7 +247,7 @@
     <origin xyz="0 1.01e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="L_Ring_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="L_Little_ABAD_Joint" type="revolute">
@@ -280,7 +280,7 @@
     <origin xyz="0 -1.06e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="L_Little_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="R_Shoulder_Pitch_Joint" type="revolute">
@@ -369,7 +369,7 @@
     <origin xyz="0 -0.022 0" rpy="0 0 0" />
     <axis xyz="1 0 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.14964202" effort="0" velocity="0" />
+    <limit lower="0" upper="1.14964202" effort="0" velocity="8" />
     <mimic joint="R_Thumb_MCP_Joint" multiplier="0.731884995" offset="0" />
   </joint>
   <joint name="R_Index_ABAD_Joint" type="revolute">
@@ -402,7 +402,7 @@
     <origin xyz="0 1.01e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="R_Index_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="R_Middle_ABAD_Joint" type="revolute">
@@ -435,7 +435,7 @@
     <origin xyz="0 1e-08 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="R_Middle_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="R_Ring_ABAD_Joint" type="revolute">
@@ -468,7 +468,7 @@
     <origin xyz="0 -1.01e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="R_Ring_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="R_Little_ABAD_Joint" type="revolute">
@@ -501,7 +501,7 @@
     <origin xyz="0 1.06e-07 -0.019" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
     <dynamics damping="0" friction="0" />
-    <limit lower="0" upper="1.25999882" effort="0" velocity="0" />
+    <limit lower="0" upper="1.25999882" effort="0" velocity="10" />
     <mimic joint="R_Little_PIP_Joint" multiplier="0.656296489" offset="0" />
   </joint>
   <joint name="Chest_Origin_Link_fixed_joint" type="fixed">
