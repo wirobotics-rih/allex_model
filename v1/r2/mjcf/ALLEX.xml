@@ -781,6 +781,12 @@
     </body>
   </worldbody>
 
+  <!-- Gravity compensation is NOT built into this model. The position-actuator gains below are
+       impedance-style (compliant) and assume a gravity-compensation feed-forward torque from the
+       controller, as on the real robot; without it the arms sag under their own weight.
+       actuatorgravcomp="true" on the 14 arm joints only says that a gravity-compensation force, when one
+       is enabled, counts as actuator force and is limited by actuatorfrcrange. No body sets gravcomp,
+       so it has no effect as published. See "Gravity compensation" in the top-level README. -->
   <actuator>
     <!-- Right arm -->
     <position name="R_Shoulder_Pitch_Position" kp="300" kv="20" ctrlrange="-3.316126 1.745329" joint="R_Shoulder_Pitch_Joint" />

@@ -178,6 +178,37 @@ $k_d\,\dot{q}_{\mathrm{desired}}$ to `qfrc_applied` for that joint gives the ful
 each actuator into a `position` (kp) plus a `velocity` (kv) actuator — in that case set `kv="0"` on
 the existing `<position>` actuator, otherwise the damping is applied twice.
 
+## Gravity compensation
+
+The default gains are **impedance-style**: they are tuned to be compliant rather than stiff, as on
+the real robot, and they assume that the controller adds a gravity-compensation feed-forward torque
+($\tau_{\mathrm{ff}}$ in the control law above). **Gravity compensation is not built into the model
+files.** If you drive the position actuators without it, the arms sag under their own weight — about
+6° at the shoulder on `v1/r2` with the arm held out forward.
+
+The 14 arm joints of the MJCF carry `actuatorgravcomp="true"`. That attribute only says that a
+gravity-compensation force, when one is enabled, counts as actuator force and is limited by
+`actuatorfrcrange`. No body sets `gravcomp`, so it has no effect as published.
+
+Two ways to add the compensation in MuJoCo — use one, not both:
+
+- **In your controller**, as the examples do: compute the gravity torque for the current pose and add
+  it as a feed-forward torque. See `examples/mujoco/replay.py`, which also shifts the torque limit so
+  that it covers PD plus compensation.
+- **With MuJoCo's built-in `gravcomp`**: set it on the bodies when loading the model.
+  ```python
+  import mujoco
+  spec = mujoco.MjSpec.from_file("v1/r2/mjcf/scene.xml")
+  for body in spec.bodies:
+      if body.name != "world":
+          body.gravcomp = 1
+  model = spec.compile()
+  ```
+  This gives the same result as the feed-forward in the example; on the 14 arm joints the
+  compensation then goes through the actuator torque limit.
+
+For USD (PhysX / Newton), compensate in your controller; see `examples/isaac/`.
+
 ## Joint coupling
 
 Two passive couplings are baked into the model:
