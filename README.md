@@ -131,9 +131,9 @@ however, differ by runtime:
 - **USD (Isaac Sim / OpenUSD) — experimental.** Both a PhysX and a Newton/MJC schema are
   emitted. Drive gains follow the UsdPhysics convention — **per-degree** units (the
   radian-space `kp`/`kv` scaled by π/180) — and the same values apply to both the PhysX and
-  Newton backends, which convert to their internal units on import. The finger coupling is a
-  linear approximation in both schemas, matching the URDF (see
-  [Joint coupling](#joint-coupling)). Newton support in Isaac Sim is itself experimental —
+  Newton backends, which convert to their internal units on import. The finger coupling depends on
+  the backend: PhysX reads a linear approximation (as in the URDF), and Newton with its MuJoCo
+  solver reads the exact polynomial of the MJCF (see [Joint coupling](#joint-coupling)). Newton support in Isaac Sim is itself experimental —
   prefer MJCF or URDF for now.
 
 ## Control modes: Direct and Spline
@@ -193,10 +193,11 @@ differently to match each runtime:
 | Format | Finger coupling representation |
 |---|---|
 | MJCF | exact **polynomial** (`equality` joint, quartic) |
-| URDF, USD (PhysX and Newton schemas) | **linear approximation** (least-squares fit through the origin over the full range of motion) |
+| USD read by Newton (MuJoCo solver) | the same exact **polynomial** (`MjcEqualityJointAPI`) |
+| URDF, USD read by PhysX | **linear approximation** (least-squares fit through the origin over the full range of motion) |
 
-Only the MJCF carries the exact polynomial; for URDF and USD consumers the finger coupling
-is a linear approximation of it. Expect a small deviation away from the origin — if
+The MJCF and the USD's Newton/MJC schema carry the exact polynomial; for URDF and PhysX consumers
+the finger coupling is a linear approximation of it. Expect a small deviation away from the origin — if
 your application is sensitive to fingertip kinematics, validate against the MJCF model.
 
 ## Versioning
